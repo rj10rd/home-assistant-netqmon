@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.1-1
+## 1.2.1.1
 
 - Add official NetQmon `icon.png` and `logo.png` for Home Assistant Add-on UI.
 - Explicitly configure and log local SQLite database paths (`/data/netqmon.db`, `/data/netqmon-policies.db`, `/data/icon-cache.db`).

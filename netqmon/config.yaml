@@ -1,5 +1,5 @@
 name: "NetQmon Controller"
-version: "1.2.1-1"
+version: "1.2.1.1"
 slug: "netqmon"
 description: "Self-hosted NetQmon network observability and OpenWrt eBPF traffic policy controller"
 url: "https://netqmon.com"
