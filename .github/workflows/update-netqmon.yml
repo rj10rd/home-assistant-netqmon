@@ -1,0 +1,89 @@
+name: Update NetQmon Controller
+
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Check upstream NetQmon release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest stable NetQmon release
+        id: latest
+        run: |
+          set -euo pipefail
+          tag="$(curl -fsSL https://api.github.com/repos/jarvis2f/netqmon/releases/latest | jq -r '.tag_name')"
+          if [ -z "$tag" ] || [ "$tag" = "null" ]; then
+            echo "Failed to fetch latest release tag" >&2
+            exit 1
+          fi
+          version="${tag#v}"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Latest upstream release: $tag (add-on version: $version)"
+
+      - name: Check if update is needed
+        id: check
+        run: |
+          set -euo pipefail
+          current_tag="$(awk '/amd64:/{print $2}' netqmon/build.yaml | awk -F: '{print $NF}')"
+          if [ "$current_tag" = "${{ steps.latest.outputs.tag }}" ]; then
+            echo "Already at ${{ steps.latest.outputs.tag }}"
+            echo "needed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Update available: $current_tag -> ${{ steps.latest.outputs.tag }}"
+            echo "needed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify multi-arch GHCR image is published
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          set -euo pipefail
+          image="ghcr.io/jarvis2f/netqmon:${{ steps.latest.outputs.tag }}"
+          echo "Inspecting $image..."
+          docker buildx imagetools inspect "$image" >/dev/null
+
+      - name: Update add-on manifests
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          set -euo pipefail
+          tag="${{ steps.latest.outputs.tag }}"
+          version="${{ steps.latest.outputs.version }}"
+
+          cat > netqmon/build.yaml <<EOF
+          build_from:
+            amd64: ghcr.io/jarvis2f/netqmon:${tag}
+            aarch64: ghcr.io/jarvis2f/netqmon:${tag}
+          EOF
+
+          sed -i "s|^version: .*|version: \"${version}\"|" netqmon/config.yaml
+          sed -i "s|^ARG BUILD_FROM=.*|ARG BUILD_FROM=ghcr.io/jarvis2f/netqmon:${tag}|" netqmon/Dockerfile
+
+          tmp_changelog="$(mktemp)"
+          {
+            echo "# Changelog"
+            echo ""
+            echo "## ${version}"
+            echo ""
+            echo "- Update NetQmon Controller base image to [\`${tag}\`](https://github.com/jarvis2f/netqmon/releases/tag/${tag})."
+            tail -n +2 netqmon/CHANGELOG.md
+          } > "$tmp_changelog"
+          mv "$tmp_changelog" netqmon/CHANGELOG.md
+
+      - name: Commit and push update
+        if: steps.check.outputs.needed == 'true'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add netqmon/build.yaml netqmon/config.yaml netqmon/Dockerfile netqmon/CHANGELOG.md
+          git commit -m "chore(netqmon): update to ${{ steps.latest.outputs.tag }}"
+          git push

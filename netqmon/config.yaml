@@ -1,0 +1,36 @@
+name: "NetQmon Controller"
+version: "1.2.1"
+slug: "netqmon"
+description: "Self-hosted NetQmon network observability and OpenWrt eBPF traffic policy controller"
+url: "https://netqmon.com"
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+webui: "http://[HOST]:[PORT:3000]"
+ports:
+  3000/tcp: 3000
+  8090/tcp: 8090
+ports_description:
+  3000/tcp: "NetQmon Web Console & API"
+  8090/tcp: "OpenWrt Agent Telemetry & Policy Stream"
+options:
+  enrollment_token: ""
+  session_secret: ""
+  hot_session_max_bytes: 67108864
+  cold_disk_max_bytes: 4294967296
+  dpi_enabled: true
+  classifier_update_channel: "stable"
+  traffic_behavior_enabled: false
+  log_level: "info"
+schema:
+  enrollment_token: "str?"
+  session_secret: "password?"
+  hot_session_max_bytes: "int(16777216,)"
+  cold_disk_max_bytes: "int(268435456,)"
+  dpi_enabled: "bool"
+  classifier_update_channel: "list(stable|beta|dev)"
+  traffic_behavior_enabled: "bool"
+  log_level: "list(error|warn|info|debug|trace)"

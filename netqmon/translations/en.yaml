@@ -1,0 +1,39 @@
+configuration:
+  enrollment_token:
+    name: Agent Enrollment Token
+    description: >-
+      Shared secret used by your OpenWrt netqmon-agent to enroll with this
+      Controller. Leave blank to auto-generate one on first start (check the
+      add-on Log tab to copy it).
+  session_secret:
+    name: Web Session Secret
+    description: >-
+      Secret (>= 32 characters) used to sign Web UI session cookies. Leave
+      blank to auto-generate and persist one automatically.
+  hot_session_max_bytes:
+    name: Hot Session Memory Budget (bytes)
+    description: >-
+      Maximum resident bytes for active/recent flow sessions in local storage
+      (default 67108864 = 64 MiB). Increase (e.g. 268435456) for busy routers.
+  cold_disk_max_bytes:
+    name: Cold Disk Archive Budget (bytes)
+    description: >-
+      Maximum disk bytes for archived Parquet traffic data (default
+      4294967296 = 4 GiB).
+  dpi_enabled:
+    name: Enable Embedded nDPI
+    description: >-
+      Enable deep packet inspection protocol classification for flow metadata.
+  classifier_update_channel:
+    name: Classifier Update Channel
+    description: >-
+      Release channel for NetQmon application classification rule updates.
+  traffic_behavior_enabled:
+    name: Enable Traffic Behavior Analysis (Experimental)
+    description: >-
+      Opt-in sliding-window analysis of sustained upload/download and multi-peer
+      patterns.
+  log_level:
+    name: Log Level
+    description: >-
+      Backend logging verbosity (RUST_LOG).
