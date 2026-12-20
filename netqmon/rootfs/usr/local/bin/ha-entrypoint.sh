@@ -69,9 +69,11 @@ export NETQMON_CLASSIFIER_UPDATE_CHANNEL="$classifier_update_channel"
 export NETQMON_TRAFFIC_BEHAVIOR_ENABLED="$traffic_behavior_enabled"
 export RUST_LOG="$log_level"
 
-# Local storage & listener defaults (matching upstream Dockerfile.controller)
+# Local SQLite & Parquet storage + listener defaults (matching upstream Dockerfile.controller)
 export NETQMON_STORAGE_BACKEND="${NETQMON_STORAGE_BACKEND:-local}"
 export NETQMON_COLLECTOR_DATABASE_PATH="${NETQMON_COLLECTOR_DATABASE_PATH:-/data/netqmon.db}"
+export NETQMON_COLLECTOR_POLICY_DB_PATH="${NETQMON_COLLECTOR_POLICY_DB_PATH:-/data/netqmon-policies.db}"
+export NETQMON_ICON_CACHE_PATH="${NETQMON_ICON_CACHE_PATH:-/data/icon-cache.db}"
 export NETQMON_COLLECTOR_MAC_DATASET_PATH="${NETQMON_COLLECTOR_MAC_DATASET_PATH:-/data/mac-prefixes.json}"
 export NETQMON_COLLECTOR_GEO_DIR="${NETQMON_COLLECTOR_GEO_DIR:-/data/geo}"
 export NETQMON_LICENSE_STATE_PATH="${NETQMON_LICENSE_STATE_PATH:-/data/license.json}"
@@ -80,6 +82,6 @@ export NETQMON_UI_ADDR="${NETQMON_UI_ADDR:-0.0.0.0:3000}"
 export NETQMON_COLLECTOR_PUBLIC_ADDR="${NETQMON_COLLECTOR_PUBLIC_ADDR:-0.0.0.0:8090}"
 export NETQMON_COLLECTOR_INTERNAL_ADDR="${NETQMON_COLLECTOR_INTERNAL_ADDR:-127.0.0.1:8091}"
 
-echo "[ha-netqmon] Starting NetQmon Controller (UI :3000, Agent Ingest :8090, Log: $RUST_LOG)"
+echo "[ha-netqmon] Starting NetQmon Controller (UI :3000, Agent Ingest :8090, Storage: $NETQMON_STORAGE_BACKEND, SQLite DB: $NETQMON_COLLECTOR_DATABASE_PATH, Log: $RUST_LOG)"
 
 exec /usr/local/bin/netqmon-controller-entrypoint

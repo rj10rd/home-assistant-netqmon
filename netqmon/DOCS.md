@@ -30,6 +30,15 @@ allow_insecure_policy_ws = true
 
 5. Restart the agent on OpenWrt (`/etc/init.d/netqmon restart`) and verify connectivity with `netqmon-agent doctor`.
 
+## Storage (Local SQLite + Parquet)
+
+This add-on runs NetQmon's `local` storage backend (no external ClickHouse server required), persisting everything on Home Assistant's add-on `/data` volume:
+
+- `/data/netqmon.db` — SQLite control-plane database (sites, gateways, devices, users, settings, DNS observations)
+- `/data/netqmon-policies.db` — SQLite traffic policy database
+- `/data/icon-cache.db` — SQLite remote icon cache
+- `/data/netqmon.db.traffic/` — Local traffic journal and Parquet archive
+
 ## Embedding in a Home Assistant Dashboard
 
 Because NetQmon's Web Console uses root-relative SPA routing (`/netqmon`, `/api/*`), it runs on port `3000` rather than Home Assistant Ingress. You can embed it in a Home Assistant dashboard using a **Webpage** card or **Webpage Dashboard** pointing to `http://<HOME_ASSISTANT_IP>:3000`.
