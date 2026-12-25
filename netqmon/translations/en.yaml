@@ -33,6 +33,13 @@ configuration:
     description: >-
       Opt-in sliding-window analysis of sustained upload/download and multi-peer
       patterns.
+  reset_traffic_data:
+    name: Reset Corrupted Traffic Archive (One-Time Recovery)
+    description: >-
+      If NetQmon fails to start with a traffic storage error (such as
+      "missing PolicyFlow dictionary reference"), enable this once to move
+      /data/netqmon.db.traffic aside while keeping your admin account, router
+      enrollment, devices, and policies in SQLite. Turn back off after startup!
   log_level:
     name: Log Level
     description: >-

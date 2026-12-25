@@ -13,6 +13,7 @@ Self-hosted network observability and OpenWrt eBPF traffic policy controller for
 | `dpi_enabled` | `true` | Enables embedded nDPI protocol classification. |
 | `classifier_update_channel` | `stable` | Rule update channel (`stable`, `beta`, or `dev`). |
 | `traffic_behavior_enabled` | `false` | Enables experimental 10-minute sliding-window behavior analysis. |
+| `reset_traffic_data` | `false` | One-time recovery: moves `/data/netqmon.db.traffic` to `.corrupt` if traffic replay fails, preserving SQLite databases (`/data/netqmon.db`, `/data/netqmon-policies.db`). Disable again after startup. |
 | `log_level` | `info` | `RUST_LOG` verbosity (`error`, `warn`, `info`, `debug`, `trace`). |
 
 ## Connecting Your OpenWrt Router

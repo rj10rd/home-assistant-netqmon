@@ -1,5 +1,5 @@
 name: "NetQmon Controller"
-version: "1.2.1.1"
+version: "1.2.2"
 slug: "netqmon"
 description: "Self-hosted NetQmon network observability and OpenWrt eBPF traffic policy controller"
 url: "https://netqmon.com"
@@ -24,6 +24,7 @@ options:
   dpi_enabled: true
   classifier_update_channel: "stable"
   traffic_behavior_enabled: false
+  reset_traffic_data: false
   log_level: "info"
 schema:
   enrollment_token: "str?"
@@ -33,4 +34,5 @@ schema:
   dpi_enabled: "bool"
   classifier_update_channel: "list(stable|beta|dev)"
   traffic_behavior_enabled: "bool"
+  reset_traffic_data: "bool"
   log_level: "list(error|warn|info|debug|trace)"

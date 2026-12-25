@@ -58,7 +58,15 @@ cold_disk_max_bytes="$(read_option "cold_disk_max_bytes" "4294967296")"
 dpi_enabled="$(read_option "dpi_enabled" "true")"
 classifier_update_channel="$(read_option "classifier_update_channel" "stable")"
 traffic_behavior_enabled="$(read_option "traffic_behavior_enabled" "false")"
+reset_traffic_data="$(read_option "reset_traffic_data" "false")"
 log_level="$(read_option "log_level" "info")"
+
+TRAFFIC_DIR="${NETQMON_TRAFFIC_DATA_DIR:-/data/netqmon.db.traffic}"
+if [ "$reset_traffic_data" = "true" ] && [ -e "$TRAFFIC_DIR" ]; then
+  rm -rf "${TRAFFIC_DIR}.corrupt"
+  mv "$TRAFFIC_DIR" "${TRAFFIC_DIR}.corrupt"
+  echo "[ha-netqmon] Moved $TRAFFIC_DIR to ${TRAFFIC_DIR}.corrupt (SQLite control plane & policies preserved). Turn reset_traffic_data back to false after startup."
+fi
 
 export NETQMON_SESSION_SECRET="$session_secret"
 export NETQMON_COLLECTOR_ENROLLMENT_TOKEN="$enrollment_token"
